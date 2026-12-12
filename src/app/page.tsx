@@ -1,36 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDown,
   ArrowRight,
   CalendarDays,
-  HeartHandshake,
   MapPin,
-  Menu,
+  Instagram,
+  Heart,
   UsersRound,
+  Menu,
+  Play,
 } from "lucide-react";
 
 const values = [
   {
     number: "01",
     title: "Christ",
-    description:
-      "Jesus is at the centre of who we are, shaping our faith, our hope and the way we live.",
-    icon: HeartHandshake,
+    text: "Jesus is at the centre of our faith, our hope and the way we live.",
+    tone: "coral",
   },
   {
     number: "02",
     title: "Compassion",
-    description:
-      "We want to reflect the love of Jesus through practical care, generosity and service.",
-    icon: HeartHandshake,
+    text: "We make space for people, care for one another and put love into action.",
+    tone: "yellow",
   },
   {
     number: "03",
     title: "Community",
-    description:
-      "We believe faith grows as we gather, encourage one another and make room for everyone.",
-    icon: UsersRound,
+    text: "Different generations, stories and backgrounds — growing in faith together.",
+    tone: "blue",
   },
 ];
 
@@ -41,33 +39,33 @@ const weeklyUpdatesUrl =
 
 export default function HomePage() {
   return (
-    <main>
+    <main id="top">
       <header className="site-header">
-        <div className="container-shell header-inner">
-          <Link href="/" className="brand-link" aria-label="Crossway Castletroy home">
+        <div className="site-container header-inner">
+          <Link href="/" className="brand" aria-label="Crossway Castletroy home">
             <Image
               src="/images/crossway-wordmark.jpg"
               alt="Crossway — Christ, Compassion, Community"
-              width={420}
-              height={140}
+              width={1536}
+              height={512}
               priority
-              className="header-logo"
+              className="wordmark"
             />
           </Link>
 
-          <nav className="desktop-nav" aria-label="Main navigation">
-            <a href="#about">About</a>
-            <a href="#values">Our heart</a>
+          <nav className="main-nav" aria-label="Main navigation">
+            <a href="#welcome">Welcome</a>
+            <a href="#our-heart">Our heart</a>
             <a href="#sundays">Sundays</a>
             <a href="#connect">Connect</a>
-            <Link href="/members" className="nav-member">Members</Link>
+            <Link href="/members" className="members-link">Members <ArrowRight size={14} /></Link>
           </nav>
 
-          <details className="mobile-menu">
-            <summary aria-label="Open navigation menu"><Menu size={23} /></summary>
-            <nav aria-label="Mobile navigation">
-              <a href="#about">About</a>
-              <a href="#values">Our heart</a>
+          <details className="mobile-nav">
+            <summary aria-label="Open navigation"><Menu size={23} /></summary>
+            <nav aria-label="Mobile navigation links">
+              <a href="#welcome">Welcome</a>
+              <a href="#our-heart">Our heart</a>
               <a href="#sundays">Sundays</a>
               <a href="#connect">Connect</a>
               <Link href="/members">Members</Link>
@@ -77,183 +75,163 @@ export default function HomePage() {
       </header>
 
       <section className="hero">
-        <div className="hero-glow hero-glow-orange" />
-        <div className="hero-glow hero-glow-blue" />
-        <div className="container-shell hero-layout">
-          <div className="hero-copy">
-            <p className="eyebrow eyebrow-light">
-              A church in Castletroy, Limerick
+        <div className="hero-orb hero-orb-one" />
+        <div className="hero-orb hero-orb-two" />
+        <div className="site-container hero-grid">
+          <div className="hero-content">
+            <div className="eyebrow hero-eyebrow"><span /> CASTLETROY · LIMERICK</div>
+            <h1>Faith for real life.<br /><em>Room for everyone.</em></h1>
+            <p className="hero-lead">
+              A church where generations meet, friendships grow and we follow Jesus together.
             </p>
-            <h1>
-              A place to belong.
-              <span>A life centred on Jesus.</span>
-            </h1>
-            <p className="hero-description">
-              We are Crossway — a community growing in Christ, showing compassion
-              and finding life together.
-            </p>
-            <div className="hero-actions">
-              <a href="#sundays" className="button button-light">
-                Plan your visit <ArrowRight size={17} />
-              </a>
-              <a href="#about" className="button button-outline">
-                Discover Crossway
-              </a>
+            <div className="hero-buttons">
+              <a className="button button-bright" href="#sundays">Plan your Sunday <ArrowRight size={17} /></a>
+              <a className="button button-ghost" href="#welcome"><Play size={15} /> Get to know us</a>
             </div>
-            <div className="hero-signature">
-              <span />
+            <div className="hero-meta">
+              <span className="meta-dot" />
               CHRIST <b>+</b> COMPASSION <b>+</b> COMMUNITY
             </div>
           </div>
 
-          <div className="hero-art" aria-label="Crossway community logo">
+          <div className="hero-visual">
+            <div className="visual-label"><span className="label-mark">C</span><span>ONE CHURCH.<br />MANY GENERATIONS.</span></div>
             <Image
               src="/images/crossway-community.jpg"
-              alt="Crossway community — people of different generations together"
-              width={1842}
-              height={1383}
+              alt="The Crossway community, represented by people of different generations"
+              width={1536}
+              height={878}
               priority
-              className="community-logo"
+              className="community-art"
             />
+            <div className="visual-caption">YOU BELONG HERE <span>↗</span></div>
           </div>
-          <a href="#about" className="scroll-cue" aria-label="Scroll to About">
-            <ArrowDown size={18} />
-          </a>
+          <div className="hero-bottom-note">A COMMUNITY IN THE HEART OF CASTLETROY</div>
         </div>
       </section>
 
-      <section id="about" className="section about-section">
-        <div className="container-shell about-grid">
-          <div>
-            <p className="eyebrow">Welcome to Crossway</p>
-            <h2 className="section-heading">
-              More than a Sunday.
-              <span>A community for the journey.</span>
-            </h2>
+      <section id="welcome" className="welcome-section section-pad">
+        <div className="site-container welcome-grid">
+          <div className="welcome-heading">
+            <p className="eyebrow eyebrow-dark">NEW HERE?</p>
+            <h2>Come as you are.<br /><span>Find your people.</span></h2>
           </div>
-          <div className="about-copy">
+          <div className="welcome-copy">
             <p>
-              Crossway is a church community in Castletroy, Limerick. Wherever
-              you are on your journey of faith, you are welcome to come along,
-              meet people and explore what it means to follow Jesus.
+              Whether church is familiar, completely new, or somewhere in between,
+              there is a place for you at Crossway. We are a growing church family
+              in Castletroy, learning to follow Jesus and care for our neighbours.
             </p>
-            <a href="#sundays" className="text-link">
-              Come and meet us <ArrowRight size={17} />
+            <a className="inline-link" href={linktreeUrl} target="_blank" rel="noreferrer">
+              Find out more about Crossway <ArrowRight size={17} />
             </a>
           </div>
         </div>
       </section>
 
-      <section id="values" className="values-section">
-        <div className="container-shell">
-          <div className="section-intro">
-            <p className="eyebrow">The heart of Crossway</p>
-            <h2 className="section-heading">
-              Three words.
-              <span>One shared purpose.</span>
-            </h2>
-            <p>
-              Our name and our life together are shaped by three simple
-              commitments.
-            </p>
+      <section id="our-heart" className="heart-section section-pad">
+        <div className="site-container">
+          <div className="section-topline">
+            <p className="eyebrow eyebrow-dark">WHAT WE ARE ABOUT</p>
+            <p className="section-aside">The heart of Crossway</p>
           </div>
-
-          <div className="values-grid">
-            {values.map(({ number, title, description, icon: Icon }, index) => (
-              <article className={`value-card value-card-${index + 1}`} key={title}>
-                <div className="value-card-top">
-                  <span className="value-icon"><Icon size={21} /></span>
-                  <span className="value-number">{number}</span>
-                </div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <span className="value-accent" />
+          <div className="heart-heading-row">
+            <h2>Three things.<br /><span>One shared heartbeat.</span></h2>
+            <p>Our name says a lot about who we are and the kind of community we want to be.</p>
+          </div>
+          <div className="value-grid">
+            {values.map((item) => (
+              <article className={`value-card tone-${item.tone}`} key={item.title}>
+                <div className="value-top"><span>{item.number}</span><Heart size={19} /></div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <div className="value-line" />
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="sundays" className="section sunday-section">
-        <div className="container-shell sunday-grid">
-          <div className="sunday-copy">
-            <p className="eyebrow">You are invited</p>
-            <h2 className="section-heading">
-              Your Sunday.
-              <span>Your place at Crossway.</span>
-            </h2>
-            <p className="sunday-description">
-              Join us for our Sunday gathering. Whether it is your first time
-              at church or you have been part of a church family for years,
-              we would love to meet you.
+      <section className="together-section">
+        <div className="site-container together-grid">
+          <div className="together-image-wrap">
+            <Image
+              src="/images/crossway-community.jpg"
+              alt="Crossway brings people of different generations together"
+              width={1536}
+              height={878}
+              className="together-image"
+            />
+            <span className="image-sticker">ALL<br />GENERATIONS</span>
+          </div>
+          <div className="together-copy">
+            <p className="eyebrow eyebrow-dark">BETTER TOGETHER</p>
+            <h2>Different ages.<br /><span>One family.</span></h2>
+            <p>
+              We believe church is richer when everyone has a place — children,
+              students, young adults, families and older generations. There is
+              wisdom to share, friendship to find and room to grow together.
             </p>
-            <div className="gathering-details">
-              <div className="detail-row">
-                <span className="detail-icon"><CalendarDays size={20} /></span>
-                <div>
-                  <strong>Sunday gathering</strong>
-                  <span>11:00 am</span>
-                </div>
-              </div>
-              <div className="detail-row">
-                <span className="detail-icon"><MapPin size={20} /></span>
-                <div>
-                  <strong>Odeon Cinema, Screen 8</strong>
-                  <span>Castletroy, Limerick, Ireland</span>
-                </div>
-              </div>
-            </div>
-            <a href={linktreeUrl} target="_blank" rel="noreferrer" className="button button-dark">
-              Plan your visit <ArrowRight size={17} />
+            <a href={instagramUrl} target="_blank" rel="noreferrer" className="inline-link">
+              See life at Crossway <ArrowRight size={17} />
             </a>
           </div>
+        </div>
+      </section>
 
-          <div className="sunday-card">
-            <div className="sunday-card-mark">C<span>+</span></div>
-            <p className="sunday-card-kicker">CHRIST · COMPASSION · COMMUNITY</p>
-            <h3>Come as you are.</h3>
-            <p>There is a place for you here.</p>
-            <div className="sunday-card-line" />
-            <span className="sunday-card-time">SUNDAYS · 11:00 AM</span>
+      <section id="sundays" className="sunday-section section-pad">
+        <div className="site-container sunday-layout">
+          <div className="sunday-intro">
+            <p className="eyebrow eyebrow-dark">MAKE SUNDAY YOURS</p>
+            <h2>We'd love<br />to meet <span>you.</span></h2>
+            <p>Come along, meet some people and share a Sunday with us. No need to have everything figured out before you arrive.</p>
+            <a className="button button-dark" href={linktreeUrl} target="_blank" rel="noreferrer">Plan your visit <ArrowRight size={17} /></a>
+          </div>
+          <div className="visit-panel">
+            <div className="visit-panel-top"><span>YOUR SUNDAY AT CROSSWAY</span><span className="visit-badge">YOU'RE INVITED</span></div>
+            <div className="visit-detail">
+              <span className="visit-icon"><CalendarDays size={21} /></span>
+              <div><small>WHEN</small><strong>Every Sunday · 11:00 am</strong></div>
+            </div>
+            <div className="visit-detail">
+              <span className="visit-icon"><MapPin size={21} /></span>
+              <div><small>WHERE</small><strong>Odeon Cinema, Screen 8</strong><span>Castletroy, Limerick, Ireland</span></div>
+            </div>
+            <div className="visit-footer"><span>CHRIST + COMPASSION + COMMUNITY</span><span>01 / 01</span></div>
           </div>
         </div>
       </section>
 
       <section id="connect" className="connect-section">
-        <div className="container-shell connect-layout">
+        <div className="site-container connect-inner">
           <div>
-            <p className="eyebrow eyebrow-light">Stay connected</p>
-            <h2>Life is better together.</h2>
-            <p>
-              Follow what is happening at Crossway, catch up on weekly
-              announcements and find ways to get involved.
-            </p>
+            <p className="eyebrow">KEEP IN TOUCH</p>
+            <h2>There’s more to<br /><span>life together.</span></h2>
+            <p>Follow along, catch the latest updates and find your next step with Crossway.</p>
           </div>
-          <div className="connect-actions">
-            <a href={instagramUrl} target="_blank" rel="noreferrer" className="button button-outline">
-              Instagram <ArrowRight size={17} />
-            </a>
-            <a href={weeklyUpdatesUrl} target="_blank" rel="noreferrer" className="button button-light">
-              Weekly updates <ArrowRight size={17} />
-            </a>
-            <a href={linktreeUrl} target="_blank" rel="noreferrer" className="connect-all-links">
-              All Crossway links
-            </a>
+          <div className="connect-links">
+            <a href={instagramUrl} target="_blank" rel="noreferrer"><Instagram size={19} /> Instagram <ArrowRight size={17} /></a>
+            <a href={weeklyUpdatesUrl} target="_blank" rel="noreferrer"><CalendarDays size={19} /> Weekly announcements <ArrowRight size={17} /></a>
+            <a href={linktreeUrl} target="_blank" rel="noreferrer"><UsersRound size={19} /> All our links <ArrowRight size={17} /></a>
           </div>
         </div>
       </section>
 
       <footer className="site-footer">
-        <div className="container-shell footer-inner">
+        <div className="site-container footer-main">
           <Image
             src="/images/crossway-wordmark.jpg"
             alt="Crossway — Christ, Compassion, Community"
-            width={300}
-            height={100}
-            className="footer-logo"
+            width={1536}
+            height={512}
+            className="footer-wordmark"
           />
-          <p>© {new Date().getFullYear()} Crossway Castletroy. All rights reserved.</p>
-          <a href="#top" className="footer-top">Back to top ↑</a>
+          <p>Following Jesus. Making room for everyone.</p>
+          <a href="#top" className="back-top">BACK TO TOP ↑</a>
+        </div>
+        <div className="site-container footer-bottom">
+          <span>© {new Date().getFullYear()} Crossway Castletroy</span>
+          <span>CHRIST · COMPASSION · COMMUNITY</span>
         </div>
       </footer>
     </main>

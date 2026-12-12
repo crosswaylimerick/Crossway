@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Crossway Castletroy | Christ, Compassion, Community",
   description:
-    "Crossway is a church community in Castletroy, Limerick. Christ, Compassion, Community.",
+    "A church community in Castletroy, Limerick. Faith for real life. Room for everyone.",
 };
 
 export default function RootLayout({
